@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<StackPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="controllers.RegisterController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20" />
+    </padding>
+    <VBox spacing="10" alignment="CENTER" StackPane.alignment="CENTER">
+        <Label text="Register New User" style="-fx-font-size:16px; -fx-font-weight:bold;" />
+        <HBox alignment="CENTER">
+            <GridPane alignment="CENTER" maxWidth="420" hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints halignment="RIGHT" prefWidth="120" />
+                    <ColumnConstraints hgrow="ALWAYS" prefWidth="240" />
+                </columnConstraints>
+                <Label text="Username:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                <TextField fx:id="usernameField" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+                <Label text="Password:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                <PasswordField fx:id="passwordField" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+                <Label text="Role:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                <ChoiceBox fx:id="roleChoice" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+                <Button text="Register" fx:id="registerButton" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+            </GridPane>
+        </HBox>
+        <HBox spacing="10" alignment="CENTER">
+            <Hyperlink text="Back to Login" fx:id="backLink" />
+        </HBox>
+        <Label fx:id="messageLabel" textFill="red" />
+    </VBox>
+</StackPane>

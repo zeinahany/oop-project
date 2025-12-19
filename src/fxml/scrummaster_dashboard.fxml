@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox spacing="10" alignment="TOP_LEFT" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.ScrumMasterController">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10" />
+    </padding>
+    <Label fx:id="welcomeLabel" style="-fx-font-size:14px; -fx-font-weight:bold;" />
+    <HBox spacing="10">
+        <Label text="Sprint Start:" />
+        <DatePicker fx:id="startDatePicker" />
+        <Label text="End:" />
+        <DatePicker fx:id="endDatePicker" />
+        <Button text="Create Sprint" fx:id="createSprintButton" />
+        <Button text="Refresh" fx:id="refreshButton" />
+        <Button text="Logout" fx:id="logoutButton" />
+    </HBox>
+
+    <Label text="Sprints:" style="-fx-font-weight:bold;" />
+    <ListView fx:id="sprintList" prefHeight="120" />
+
+    <!-- ScrumMaster: Break Epics into Stories -->
+    <Label text="Create Story from Epic:" style="-fx-font-weight:bold;" />
+    <HBox spacing="5">
+        <Label text="Select Epic:" />
+        <ChoiceBox fx:id="epicChoice" prefWidth="300" />
+        <TextField fx:id="storyTitleField" promptText="Story title" />
+        <Button text="Create Story" fx:id="createStoryButton" />
+    </HBox>
+
+    <!-- Sprint configuration (moved under story creation) -->
+    <Label text="Sprint Configuration:" style="-fx-font-weight:bold;" />
+    <VBox spacing="5">
+        <Label text="Objective:" />
+        <TextArea fx:id="sprintObjective" prefRowCount="3" prefWidth="600" />
+        <HBox spacing="10">
+            <VBox>
+                <Label text="Select Developers for Sprint:" />
+                <ListView fx:id="devSelectList" prefHeight="120" prefWidth="250" />
+            </VBox>
+            <VBox>
+                <Label text="Select QA Engineers for Sprint:" />
+                <ListView fx:id="qaSelectList" prefHeight="120" prefWidth="250" />
+            </VBox>
+            <VBox>
+                <Label text="Select Epics:" />
+                <ListView fx:id="epicSelectList" prefHeight="120" prefWidth="250" />
+            </VBox>
+            <VBox>
+                <Label text="Select Stories:" />
+                <ListView fx:id="storySelectList" prefHeight="120" prefWidth="250" />
+            </VBox>
+        </HBox>
+        <Button text="Commit Sprint Configuration" fx:id="commitSprintButton" />
+    </VBox>
+
+    <!-- Standalone Task creation for ScrumMaster -->
+    <Label text="Create Standalone Task:" style="-fx-font-weight:bold;" />
+    <HBox spacing="5">
+        <TextField fx:id="standaloneTaskTitle" promptText="Task title" prefWidth="300" />
+        <TextField fx:id="standaloneTaskHours" promptText="Hours" prefWidth="80" />
+        <Button text="Create Task" fx:id="createStandaloneTaskButton" />
+    </HBox>
+
+    <Label text="Unassigned Tasks:" style="-fx-font-weight:bold;" />
+    <ListView fx:id="unassignedTasksList" prefHeight="120" />
+    <HBox spacing="5">
+        <Label text="Assign to Developer:" />
+        <ChoiceBox fx:id="assignDevChoice" prefWidth="200" />
+        <Button text="Assign Task" fx:id="assignTaskButton" />
+    </HBox>
+
+    <!-- New: Tasks Ready for QA -->
+    <Label text="Tasks Ready for QA:" style="-fx-font-weight:bold;" />
+    <ListView fx:id="tasksReadyForQaList" prefHeight="120" />
+    <HBox spacing="5">
+        <Label text="Assign to QA:" />
+        <ChoiceBox fx:id="assignQaChoice" prefWidth="200" />
+        <Button text="Assign to QA" fx:id="assignTaskToQaButton" />
+    </HBox>
+
+    <Label text="Unassigned Bugs:" style="-fx-font-weight:bold;" />
+    <ListView fx:id="unassignedBugsList" prefHeight="120" />
+    <HBox spacing="5">
+        <Label text="Assign Bug to QA:" />
+        <ChoiceBox fx:id="assignQaChoice2" prefWidth="200" />
+        <Button text="Assign Bug (QA)" fx:id="assignBugButton" />
+        <Label text="Or assign bug to Developer:" />
+        <ChoiceBox fx:id="assignBugToDevChoice" prefWidth="200" />
+        <Button text="Assign Bug to Dev" fx:id="assignBugToDevButton" />
+    </HBox>
+    <Label fx:id="messageLabel" textFill="red" />
+</VBox>

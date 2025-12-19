@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox spacing="10" alignment="TOP_LEFT" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.TechnicalController">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10" />
+    </padding>
+    <Label fx:id="welcomeLabel" style="-fx-font-size:14px; -fx-font-weight:bold;" />
+    <HBox spacing="10">
+        <Button text="Refresh" fx:id="refreshButton" />
+        <Button text="Logout" fx:id="logoutButton" />
+    </HBox>
+    <Label text="Assigned Work:" style="-fx-font-weight:bold;" />
+    <ListView fx:id="assignedList" prefHeight="200" />
+    <HBox spacing="10">
+        <ChoiceBox fx:id="statusChoice" />
+        <Button text="Update Status" fx:id="updateStatusButton" />
+    </HBox>
+
+    <!-- QA Controls -->
+    <HBox spacing="10" fx:id="qaControlsBox">
+        <ChoiceBox fx:id="bugSeverityChoice" />
+        <Button text="Report Bug for Selected" fx:id="reportBugButton" />
+        <Button text="Test &amp; Close (No Bug)" fx:id="testAndCloseButton" />
+    </HBox>
+
+    <Label fx:id="messageLabel" textFill="red" />
+</VBox>
